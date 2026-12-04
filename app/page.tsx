@@ -169,8 +169,8 @@ export default function LandingPage() {
               { img: '/assets/semcobrancas.png', title: 'Sem cobranças', desc: 'O app fala, você não precisa' },
             ].map(({ img, title, desc }) => (
               <div key={title} style={{ background: 'white', borderRadius: 20, padding: '24px 16px 20px', textAlign: 'center', border: '1px solid rgba(111,175,142,0.2)', boxShadow: '0 4px 16px rgba(111,175,142,0.10)' }}>
-                <div style={{ width: 80, height: 80, borderRadius: 22, background: '#F0F8F4', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
-                  <Image src={img} alt={title} width={56} height={56} style={{ width: 56, height: 56, objectFit: 'contain' }} />
+                <div style={{ width: 200, maxWidth: '100%', height: 'auto', borderRadius: 22, background: '#F0F8F4', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto' }}>
+                  <Image src={img} alt={title} width={200} height={200} style={{ width: 200, maxWidth: '100%', height: 'auto', objectFit: 'contain' }} />
                 </div>
                 <p style={{ fontSize: 13, fontWeight: 700, color: '#18201C', marginBottom: 4 }}>{title}</p>
                 <p style={{ fontSize: 11, color: '#68736D', lineHeight: 1.4 }}>{desc}</p>
