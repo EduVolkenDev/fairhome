@@ -1,0 +1,14 @@
+FAIRHOME — CATÁLOGO COMPLETO E HOME SOFT LIVING
+4 de dezembro de 2026
+
+As 24 imagens de /Users/eduardovolken/Downloads/fairhome-tasks foram copiadas para public/assets/tasks com seus nomes originais. O arquivo task-catalog-assets.json registra a origem e o SHA-256 de cada imagem. As sete imagens com nomes genéricos da recuperação anterior continuam disponíveis para compatibilidade.
+
+lib/task-catalog.ts é a fonte compartilhada das 24 tarefas, seus nomes, aliases antigos, áreas, frequência, duração, pontos e imagens. Nenhuma imagem nova foi gerada. As durações, frequências e pesos das novas tarefas são valores iniciais sugeridos, e não dados recuperados de uma implementação anterior.
+
+A demonstração inclui as 24 tarefas. O cadastro permite escolher tarefas individualmente ou selecionar todas. O gerenciamento também permite adicionar uma tarefa do catálogo ou completar a seleção com as restantes. As cenas, listas, painel Início e galeria pública usam a mesma relação entre tarefa e imagem. A roupa de cama é reconhecida antes da categoria genérica de roupas.
+
+Ao ler dados anteriores à versão 2 do catálogo, o aplicativo guarda uma cópia em fairhome-before-catalog-v2 e acrescenta as tarefas ausentes, sem substituir moradores, avatares, tarefas personalizadas, conclusões ou atribuições antigas. A comparação por nome normalizado e aliases evita repetir tarefas equivalentes. A versão do catálogo é gravada para que a atualização ocorra uma vez. Casas novas mantêm apenas sua seleção, sem preenchimento posterior automático. Os dados continuam locais ao navegador.
+
+A home pública e o painel Início foram refeitos no estilo Soft Living das cenas: fundos pastel, acentos lilás, cartões translúcidos e as imagens existentes. A home mostra todas as 24 tarefas. O painel preserva a conclusão/reabertura, os períodos e o progresso, agora com ilustrações e nomes dos responsáveis.
+
+Validação: compilação estática de produção com TypeScript; lint sem erros; testes de regressão dos 37 avatares e das sete categorias; testes das 24 cenas, atualização sem perdas/duplicações, cópia dos dados anteriores, adição individual/completa, cadastro com 24 tarefas e conclusão persistida. Home e Início conferidos em 360, 390 e 1440 px, sem rolagem horizontal. Testes realizados em Chromium com contextos isolados e dados fictícios; não constituem teste em dispositivos reais com Safari.

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import './ambient-tasks.css'
+import './fair-home.css'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -14,7 +15,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#F7F8F5',
+  themeColor: '#F3F0FF',
 }
 
 export const metadata: Metadata = {

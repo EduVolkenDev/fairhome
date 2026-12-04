@@ -1,10 +1,10 @@
+import { taskCatalog } from './task-catalog'
 import type {
   House,
   Member,
   Task,
   TaskAssignment,
   WeeklyBalance,
-  SuggestedTask,
 } from '@/types'
 
 export const mockHouse: House = {
@@ -20,6 +20,7 @@ export const mockMembers: Member[] = [
     houseId: 'house-1',
     displayName: 'Edu',
     email: 'edu@email.com',
+    avatarId: 'avatar-1',
     avatarColor: '#6FAF8E',
     role: 'admin',
     createdAt: '2024-01-01',
@@ -29,6 +30,7 @@ export const mockMembers: Member[] = [
     houseId: 'house-1',
     displayName: 'Maria',
     email: 'maria@email.com',
+    avatarId: 'avatar-2',
     avatarColor: '#AFCBFF',
     role: 'member',
     createdAt: '2024-01-01',
@@ -38,102 +40,25 @@ export const mockMembers: Member[] = [
     houseId: 'house-1',
     displayName: 'João',
     email: 'joao@email.com',
+    avatarId: 'avatar-3',
     avatarColor: '#FFC9A0',
     role: 'member',
     createdAt: '2024-01-01',
   },
 ]
 
-export const mockTasks: Task[] = [
-  {
-    id: 'task-1',
-    houseId: 'house-1',
-    name: 'Limpar banheiro',
-    area: 'Banheiro',
-    frequency: 'Semanal',
-    weight: 5,
-    estimatedMinutes: 30,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-  {
-    id: 'task-2',
-    houseId: 'house-1',
-    name: 'Lavar louça',
-    area: 'Cozinha',
-    frequency: 'Diário',
-    weight: 3,
-    estimatedMinutes: 20,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-  {
-    id: 'task-3',
-    houseId: 'house-1',
-    name: 'Tirar lixo',
-    area: 'Geral',
-    frequency: '3x por semana',
-    weight: 1,
-    estimatedMinutes: 5,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-  {
-    id: 'task-4',
-    houseId: 'house-1',
-    name: 'Aspirar sala',
-    area: 'Sala',
-    frequency: 'Semanal',
-    weight: 3,
-    estimatedMinutes: 20,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-  {
-    id: 'task-5',
-    houseId: 'house-1',
-    name: 'Limpar cozinha',
-    area: 'Cozinha',
-    frequency: 'Semanal',
-    weight: 5,
-    estimatedMinutes: 40,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-  {
-    id: 'task-6',
-    houseId: 'house-1',
-    name: 'Trocar roupa de cama',
-    area: 'Quarto',
-    frequency: 'Quinzenal',
-    weight: 2,
-    estimatedMinutes: 15,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-  {
-    id: 'task-7',
-    houseId: 'house-1',
-    name: 'Lavar roupa',
-    area: 'Geral',
-    frequency: 'Semanal',
-    weight: 2,
-    estimatedMinutes: 60,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-  {
-    id: 'task-8',
-    houseId: 'house-1',
-    name: 'Comprar produtos de limpeza',
-    area: 'Geral',
-    frequency: 'Mensal',
-    weight: 2,
-    estimatedMinutes: 30,
-    isActive: true,
-    createdAt: '2024-01-01',
-  },
-]
+export const mockTasks: Task[] = taskCatalog.map((item, index) => ({
+  id: `task-${[2, 3, 7, 4, 1, 5, 6, 8][index] ?? index + 1}`,
+  catalogId: item.id,
+  houseId: 'house-1',
+  name: item.name,
+  area: item.area,
+  frequency: item.frequency,
+  weight: item.weight,
+  estimatedMinutes: item.estimatedMinutes,
+  isActive: true,
+  createdAt: '2024-01-01',
+}))
 
 // Datas relativas à semana atual para a demo
 const today = new Date()
@@ -228,34 +153,7 @@ export const mockWeeklyBalance: WeeklyBalance[] = [
   { memberId: 'member-3', weekPoints: 4, totalPoints: 21 },
 ]
 
-export const suggestedTasks: SuggestedTask[] = [
-  // Cozinha
-  { name: 'Lavar louça', area: 'Cozinha', weight: 3, estimatedMinutes: 20, frequency: 'Diário' },
-  { name: 'Limpar bancada', area: 'Cozinha', weight: 2, estimatedMinutes: 10, frequency: 'Diário' },
-  { name: 'Limpar fogão', area: 'Cozinha', weight: 3, estimatedMinutes: 20, frequency: 'Semanal' },
-  { name: 'Limpar geladeira', area: 'Cozinha', weight: 3, estimatedMinutes: 30, frequency: 'Mensal' },
-  { name: 'Tirar lixo', area: 'Geral', weight: 1, estimatedMinutes: 5, frequency: '3x por semana' },
-  // Banheiro
-  { name: 'Limpar vaso', area: 'Banheiro', weight: 5, estimatedMinutes: 20, frequency: 'Semanal' },
-  { name: 'Limpar pia', area: 'Banheiro', weight: 3, estimatedMinutes: 10, frequency: 'Semanal' },
-  { name: 'Limpar box/banheira', area: 'Banheiro', weight: 4, estimatedMinutes: 20, frequency: 'Semanal' },
-  { name: 'Trocar toalhas', area: 'Banheiro', weight: 1, estimatedMinutes: 5, frequency: 'Semanal' },
-  { name: 'Repor papel/sabonete', area: 'Banheiro', weight: 1, estimatedMinutes: 5, frequency: 'Semanal' },
-  // Sala
-  { name: 'Aspirar/varrer sala', area: 'Sala', weight: 3, estimatedMinutes: 20, frequency: 'Semanal' },
-  { name: 'Passar pano no chão', area: 'Sala', weight: 3, estimatedMinutes: 20, frequency: 'Semanal' },
-  { name: 'Organizar objetos', area: 'Sala', weight: 2, estimatedMinutes: 15, frequency: 'Diário' },
-  { name: 'Tirar pó dos móveis', area: 'Sala', weight: 2, estimatedMinutes: 15, frequency: 'Quinzenal' },
-  // Quarto
-  { name: 'Trocar roupa de cama', area: 'Quarto', weight: 2, estimatedMinutes: 15, frequency: 'Quinzenal' },
-  { name: 'Organizar armário', area: 'Quarto', weight: 2, estimatedMinutes: 20, frequency: 'Mensal' },
-  { name: 'Aspirar/varrer quarto', area: 'Quarto', weight: 2, estimatedMinutes: 15, frequency: 'Semanal' },
-  // Geral
-  { name: 'Lavar roupa', area: 'Geral', weight: 2, estimatedMinutes: 60, frequency: 'Semanal' },
-  { name: 'Estender roupa', area: 'Geral', weight: 1, estimatedMinutes: 15, frequency: 'Semanal' },
-  { name: 'Guardar roupa', area: 'Geral', weight: 1, estimatedMinutes: 15, frequency: 'Semanal' },
-  { name: 'Comprar produtos de limpeza', area: 'Geral', weight: 2, estimatedMinutes: 30, frequency: 'Mensal' },
-]
+export const suggestedTasks = taskCatalog
 
 export const WEIGHT_LABELS: Record<number, string> = {
   1: 'Muito leve',

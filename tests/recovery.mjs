@@ -8,8 +8,8 @@ const base=process.env.FAIRHOME_TEST_URL || 'http://127.0.0.1:4174';
 const output=process.env.FAIRHOME_TEST_OUTPUT || 'work/recovery-checks';fs.mkdirSync(output,{recursive:true});
 await page.goto(base+'/dashboard'); await page.waitForFunction(()=>localStorage.getItem('fairhome-app-state-v1')); 
 const original=await page.evaluate(()=>JSON.parse(localStorage.getItem('fairhome-app-state-v1')));
-const categories=[['trash','Retirar o lixo'],['dishes','Lavar louça'],['laundry','Lavar roupa'],['vacuum','Aspirar a sala'],['bathroom','Limpar banheiro'],['kitchen','Limpar cozinha'],['bedding','Trocar lençóis']];
-const seeded=JSON.parse(JSON.stringify(original));seeded.tasks=categories.map(([id,name])=>({...original.tasks[0],id,name}));seeded.assignments=seeded.tasks.map(t=>({...original.assignments[0],id:'assignment-'+t.id,taskId:t.id,status:'pending'}));
+const categories=[['trash','Retirar o lixo'],['wash-dishes','Lavar louça'],['clothes-washing','Lavar roupa'],['vacuum-clean-swipe','Aspirar a sala'],['clean-bathroom','Limpar banheiro'],['clean-kitchen','Limpar cozinha'],['bed-sheets','Trocar lençóis']];
+const seeded=JSON.parse(JSON.stringify(original));seeded.tasks=categories.map(([id,name])=>({...original.tasks[0],catalogId:undefined,id,name}));seeded.assignments=seeded.tasks.map(t=>({...original.assignments[0],id:'assignment-'+t.id,taskId:t.id,status:'pending'}));
 await page.evaluate(s=>localStorage.setItem('fairhome-app-state-v1',JSON.stringify(s)),seeded);
 await page.goto(base+'/tasks');
 for(let i=0;i<categories.length;i++){
@@ -34,7 +34,7 @@ await page.evaluate(()=>localStorage.setItem('fairhome-onboarding-draft-v1',JSON
 await page.goto(base+'/onboarding/members');await page.getByRole('button',{name:'Escolher avatar 2',exact:true}).click();await page.getByRole('button',{name:'Adicionar morador',exact:true}).click();await page.getByPlaceholder('Nome do morador').fill('Morador teste');await page.locator('fieldset').last().getByRole('button',{name:'Escolher avatar 3',exact:true}).click();await page.getByRole('button',{name:'Adicionar',exact:true}).click();await page.getByRole('button',{name:'Continuar →',exact:true}).click();await page.getByRole('button',{name:/Criar rotina justa/}).click();await page.waitForURL('**/dashboard');await page.waitForTimeout(300);
 assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('fairhome-app-state-v1')).members.map(m=>m.avatarId)),['avatar-2','avatar-3']);await page.screenshot({path:output+'/onboarding-complete.png'});
 // Old saved data with no avatar ID remains readable.
-await page.evaluate(s=>localStorage.setItem('fairhome-app-state-v1',JSON.stringify(s)),original);await page.goto(base+'/members');await page.waitForTimeout(300);assert.equal(await page.locator('img[src*="/avatars/"]').count(),0);
+await page.evaluate(s=>localStorage.setItem('fairhome-app-state-v1',JSON.stringify({...s,members:s.members.map(m=>({...m,avatarId:undefined}))})),original);await page.goto(base+'/members');await page.waitForTimeout(300);assert.equal(await page.locator('img[src*="/avatars/"]').count(),0);
 // No tasks: management remains reachable.
 await page.evaluate(s=>localStorage.setItem('fairhome-app-state-v1',JSON.stringify({...s,tasks:[],assignments:[]})),original);await page.goto(base+'/tasks');await page.getByRole('button',{name:'Adicionar tarefa',exact:true}).first().waitFor();
 assert.deepEqual(errors,[]);

@@ -5,7 +5,10 @@ import BottomNav from '@/components/layout/BottomNav'
 import TaskAmbientPager from '@/components/tasks/TaskAmbientPager'
 import Header from '@/components/layout/Header'
 import Button from '@/components/ui/Button'
-import { buildAssignments } from '@/lib/app-state'
+import Image from 'next/image'
+import { getTaskVisual } from '@/lib/task-visuals'
+import { taskCatalog, catalogEntry } from '@/lib/task-catalog'
+import { buildAssignments, addCatalogTasks, useableTaskFromSuggested } from '@/lib/app-state'
 import { useAppState } from '@/lib/use-app-state'
 import type { TaskArea, TaskFrequency } from '@/types'
 
@@ -31,6 +34,8 @@ export default function TasksPage() {
   const [frequency, setFrequency] = useState<TaskFrequency>('Semanal')
   const [weight, setWeight] = useState(2)
   const filtered = activeArea === 'Todas' ? state.tasks : state.tasks.filter((t) => t.area === activeArea)
+
+  const available = taskCatalog.filter(item => !state.tasks.some(task => catalogEntry(task)?.id === item.id))
 
   const addTask = () => {
     const trimmedName = name.trim()
@@ -78,6 +83,15 @@ export default function TasksPage() {
         }
       />
 
+      {available.length > 0 && <section className="fair-catalog-panel">
+        <h2>Mais cuidados para a casa</h2><p>Escolha entre as {taskCatalog.length} tarefas ilustradas.</p>
+        <button type="button" onClick={() => { setShowManage(true); setState(addCatalogTasks) }}>Adicionar todas as tarefas</button>
+        <div className="fair-catalog-options">{available.map(item => <button key={item.id} type="button" onClick={() => { setShowManage(true); setState(prev => {
+          if (prev.tasks.some(task => catalogEntry(task)?.id === item.id)) return prev
+          const task = useableTaskFromSuggested(item, prev.house.id, prev.tasks.length)
+          return { ...prev, tasks: [...prev.tasks, task], assignments: [...prev.assignments, ...buildAssignments([task], prev.members, prev.house.id)] }
+        }) }}><Image src={item.image} alt="" width={64} height={64} /><span>Adicionar {item.name.toLowerCase()}</span></button>)}</div>
+      </section>}
       {/* Area filter */}
       <div className="hide-scrollbar" style={{ display: 'flex', gap: 8, padding: '12px 20px', overflowX: 'auto', borderBottom: '1px solid #F0F2EF' }}>
         {(['Todas', ...areas] as const).map((area) => {
@@ -100,12 +114,13 @@ export default function TasksPage() {
       {/* Task list */}
       <div className="has-bottom-nav" style={{ paddingTop: '16px', paddingInline: '20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {filtered.map((task) => {
+          const visual = getTaskVisual(task)
           const wc = weightConfig[task.weight] || { bg: '#F0F2EF', color: '#68736D', label: '' }
           return (
             <div key={task.id} style={{ background: 'white', borderRadius: 20, border: '1px solid #E3E7E1', padding: '16px', boxShadow: '0 1px 4px rgba(24,32,28,0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ width: 44, height: 44, borderRadius: 14, background: '#F7F8F5', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>
-                  {areaEmoji[task.area]}
+                  {visual.asset ? <Image src={`/assets/tasks/${visual.asset}`} width={44} height={44} alt="" /> : areaEmoji[task.area]}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ fontSize: 14, fontWeight: 700, color: '#18201C' }}>{task.name}</p>

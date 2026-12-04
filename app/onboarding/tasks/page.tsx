@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import Button from '@/components/ui/Button'
 import { suggestedTasks } from '@/lib/mock-data'
 import {
@@ -57,7 +58,7 @@ export default function TasksOnboarding() {
   const router = useRouter()
   const [selectedArea, setSelectedArea] = useState<TaskArea>('Cozinha')
   const [selected, setSelected] = useState<Set<string>>(
-    new Set(['Lavar louça', 'Tirar lixo', 'Limpar vaso', 'Aspirar/varrer sala'])
+    new Set(['Lavar louça', 'Tirar lixo', 'Limpar banheiro', 'Aspirar/varrer sala'])
   )
 
   const toggle = (name: string) => {
@@ -87,6 +88,7 @@ export default function TasksOnboarding() {
           <span className="font-medium text-[#18201C]">{selected.size} selecionadas</span>
         </p>
 
+        <button type="button" className="fair-select-all" onClick={() => setSelected(selected.size === suggestedTasks.length ? new Set() : new Set(suggestedTasks.map(task => task.name)))}>{selected.size === suggestedTasks.length ? 'Desmarcar todas' : `Selecionar todas as ${suggestedTasks.length} tarefas`}</button>
         {/* Area tabs */}
         <div className="flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-hide">
           {areas.map((area) => {
@@ -134,6 +136,7 @@ export default function TasksOnboarding() {
                   background: isSelected ? '#F0FAF5' : 'white',
                 }}
               >
+                <Image src={task.image} width={64} height={64} alt="" style={{ flexShrink: 0 }} />
                 {/* Checkbox */}
                 <div
                   className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 transition-all"

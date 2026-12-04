@@ -33,6 +33,7 @@ export type TaskFrequency =
   | 'Mensal'
 
 export interface Task {
+  catalogId?: string
   id: string
   houseId: string
   name: string
@@ -64,6 +65,7 @@ export interface WeeklyBalance {
 }
 
 export interface SuggestedTask {
+  catalogId?: string
   name: string
   area: TaskArea
   weight: number

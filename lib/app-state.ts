@@ -1,3 +1,4 @@
+import { catalogEntry, taskCatalog, TASK_CATALOG_VERSION } from './task-catalog'
 import type {
   House,
   HouseType,
@@ -20,6 +21,7 @@ export const APP_STATE_KEY = 'fairhome-app-state-v1'
 export const ONBOARDING_DRAFT_KEY = 'fairhome-onboarding-draft-v1'
 
 export interface AppState {
+  catalogVersion?: number
   house: House
   members: Member[]
   tasks: Task[]
@@ -40,10 +42,14 @@ function clone<T>(value: T): T {
 
 export function createInitialAppState(): AppState {
   return {
+    catalogVersion: TASK_CATALOG_VERSION,
     house: clone(mockHouse),
     members: clone(mockMembers),
     tasks: clone(mockTasks),
-    assignments: clone(mockAssignments),
+    assignments: [
+      ...clone(mockAssignments),
+      ...buildAssignments(mockTasks.filter(task => !mockAssignments.some(assignment => assignment.taskId === task.id)), mockMembers, mockHouse.id),
+    ],
     weeklyBalance: clone(mockWeeklyBalance),
   }
 }
@@ -57,6 +63,10 @@ export function readAppState(): AppState {
     const parsed = JSON.parse(raw) as AppState
     if (!parsed.house || !Array.isArray(parsed.members) || !Array.isArray(parsed.tasks)) {
       return createInitialAppState()
+    }
+    if ((parsed.catalogVersion ?? 0) < TASK_CATALOG_VERSION) {
+      if (!window.localStorage.getItem('fairhome-before-catalog-v2')) window.localStorage.setItem('fairhome-before-catalog-v2', raw)
+      return addCatalogTasks(parsed)
     }
     return parsed
   } catch {
@@ -101,6 +111,7 @@ export function useableTaskFromSuggested(
   return {
     id: `task-${Date.now()}-${index}`,
     houseId,
+    catalogId: suggestion.catalogId,
     name: suggestion.name,
     area: suggestion.area,
     frequency: suggestion.frequency,
@@ -172,6 +183,7 @@ export function createAppStateFromOnboarding(
   const assignments = buildAssignments(tasks, members, houseId)
 
   return {
+    catalogVersion: TASK_CATALOG_VERSION,
     house,
     members,
     tasks,
@@ -196,3 +208,17 @@ export function getWeeklyBalance(state: AppState): WeeklyBalance[] {
   })
 }
 
+
+export function addCatalogTasks(state: AppState): AppState {
+  const present = new Set(state.tasks.map(task => catalogEntry(task)?.id))
+  const tasks = taskCatalog.filter(item => !present.has(item.id)).map((item, index) => ({
+    ...useableTaskFromSuggested(item, state.house.id, index),
+    id: `catalog-${state.house.id}-${item.id}`,
+  }))
+  return {
+    ...state,
+    catalogVersion: TASK_CATALOG_VERSION,
+    tasks: [...state.tasks, ...tasks],
+    assignments: [...state.assignments, ...buildAssignments(tasks, state.members, state.house.id)],
+  }
+}
