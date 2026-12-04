@@ -85,7 +85,7 @@ export default function TasksPage() {
       </div>
 
       {/* Task list */}
-      <div className="has-bottom-nav" style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="has-bottom-nav" style={{ paddingTop: '16px', paddingInline: '20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {filtered.map((task) => {
           const wc = weightConfig[task.weight] || { bg: '#F0F2EF', color: '#68736D', label: '' }
           return (

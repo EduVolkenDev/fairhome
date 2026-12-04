@@ -60,7 +60,7 @@ export default function MembersPage() {
         }
       />
 
-      <div className="has-bottom-nav" style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="has-bottom-nav" style={{ paddingTop: '16px', paddingInline: '20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
 
         {/* Alert */}
         {imbalanced && (

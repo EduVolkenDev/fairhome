@@ -50,7 +50,7 @@ export default function BalancePage() {
     <div className="app-shell">
       <Header title="Equilíbrio" subtitle="Últimas 4 semanas" />
 
-      <div className="has-bottom-nav" style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div className="has-bottom-nav" style={{ paddingTop: '16px', paddingInline: '20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
 
         {/* Tip */}
         <div style={{ background: '#FFF4E6', borderRadius: 18, padding: '16px', display: 'flex', gap: 12, border: '1px solid #FFE4C0' }}>

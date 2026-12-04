@@ -147,7 +147,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Task groups */}
-      <div className="has-bottom-nav" style={{ padding: '4px 20px 8px' }}>
+      <div className="has-bottom-nav" style={{ paddingTop: '4px', paddingInline: '20px' }}>
         {sortedDates.length === 0 && (
           <div style={{ textAlign: 'center', padding: '64px 20px' }}>
             <p style={{ fontSize: 48, marginBottom: 12 }}>🎉</p>
