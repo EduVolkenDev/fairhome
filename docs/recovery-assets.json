@@ -1,0 +1,345 @@
+{
+  "tasks": [
+    {
+      "category": "trash",
+      "source": "/Users/eduardovolken/Downloads/fairhome-tasks/trash.webp",
+      "file": "public/assets/tasks/trash.webp",
+      "sha256": "81642c4565640eb305bd150b9da2dfb041eb79d9c59efb01541d293ead95152d"
+    },
+    {
+      "category": "dishes",
+      "source": "/Users/eduardovolken/Downloads/fairhome-tasks/wash-dishes.webp",
+      "file": "public/assets/tasks/dishes.webp",
+      "sha256": "3c0f51d367077b3eacc0cdea8218c99e4f894fa362b3f0492329701368c234e5"
+    },
+    {
+      "category": "laundry",
+      "source": "/Users/eduardovolken/Downloads/fairhome-tasks/clothes-washing.webp",
+      "file": "public/assets/tasks/laundry.webp",
+      "sha256": "ffa59eefe1b9a43a5e45eb641d56bcfad36f1475bb222802c70ff88c80f23c91"
+    },
+    {
+      "category": "vacuum",
+      "source": "/Users/eduardovolken/Downloads/fairhome-tasks/vacuum-clean-swipe.webp",
+      "file": "public/assets/tasks/vacuum.webp",
+      "sha256": "f6959a82c7d3c639af23b86c364e56159383381c4d3281f6edc0f815cbe0b5dd"
+    },
+    {
+      "category": "bathroom",
+      "source": "/Users/eduardovolken/Downloads/fairhome-tasks/clean-bathroom.webp",
+      "file": "public/assets/tasks/bathroom.webp",
+      "sha256": "6884114b98320470d17733a81cc0950c5c1334391bd9a4bb3e2dc3d8996007df"
+    },
+    {
+      "category": "kitchen",
+      "source": "/Users/eduardovolken/Downloads/fairhome-tasks/clean-kitchen.webp",
+      "file": "public/assets/tasks/kitchen.webp",
+      "sha256": "36b4f2940bf28abb763b4bb431817f12f15bbeb8e4f79f94e235d057827be3b3"
+    },
+    {
+      "category": "bedding",
+      "source": "/Users/eduardovolken/Downloads/fairhome-tasks/bed-sheets.webp",
+      "file": "public/assets/tasks/bedding.webp",
+      "sha256": "fdbb1e518c56102cc11bacd24b3b03ee7a870e60f18cab44ba801581003fa44e"
+    }
+  ],
+  "avatars": [
+    {
+      "id": "avatar-1",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar1.webp.png",
+      "file": "/assets/avatars/avatar-1.webp",
+      "sha256": "99cd9faac1890e1ebebf299fcd32d7285befae3e4bea4362ef84746210b4f614",
+      "sourceSha256": "ad0c590bf03ceb90bba3ea14c53b65ddbf49df0873c13927d4d30d2bb2e0327c",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-10",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar10.webp.png",
+      "file": "/assets/avatars/avatar-10.webp",
+      "sha256": "fe1b214ba0e7eae9892694013cc77f96d79c356563345e3b937c8f917a825b51",
+      "sourceSha256": "81cb35b96c861e3fbe02c81d8cf1b862f1a89e34368122f31740041b0d28df10",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-11",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar11.webp.png",
+      "file": "/assets/avatars/avatar-11.webp",
+      "sha256": "ca535a704605607dbd34a59de9f6a9f62510704c2f34bce5145196783441e19f",
+      "sourceSha256": "0f9d9e95de089995e40ecf4af73000a0f96ee2712c761de314b5cd0d905cbf7b",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-12",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar12.webp.png",
+      "file": "/assets/avatars/avatar-12.webp",
+      "sha256": "ac2b3715d3ae06f6003516a560eea61e0ef199a6251ef551dbe9d3f576543a8b",
+      "sourceSha256": "87112dfae5981842faa5f1b5ccd78e77cf6fded859dc21e781e202afd6bd0c9a",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-13",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar13.webp.png",
+      "file": "/assets/avatars/avatar-13.webp",
+      "sha256": "f88569c77eb5b8c41387745697910b3d9d270ad8f41fee1d72a22c186e5eac6f",
+      "sourceSha256": "e91333bc16f1991b96adcc79de90bac5942372a19f9e1b9d243e5095789d51ca",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-14",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar14.webp.png",
+      "file": "/assets/avatars/avatar-14.webp",
+      "sha256": "09cdaaec0bdd2dd433931774c49d7b5805f684a60a35ef717f98f6a14b2dfc7a",
+      "sourceSha256": "ea92dd3561e7ee3b92b33fdb2c76b54f12d5e132077e7f1c0d9ada72ddc97ed9",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-15",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar15.webp.png",
+      "file": "/assets/avatars/avatar-15.webp",
+      "sha256": "5d6684c0a87b7ef856e7a2acf03a62ec3dfafe81d2612716433830fe03031ffb",
+      "sourceSha256": "a52ce955c50cb11ddae381ed0ff745e3ee9acf69e0fda15234c75c57cedd1453",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-16",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar16.webp.png",
+      "file": "/assets/avatars/avatar-16.webp",
+      "sha256": "a8bfd3e0749f0a02e94d37a8a9c5ea40c834315f538baf9433c8e752f220b02c",
+      "sourceSha256": "c77d061823abf4021d525177e94812be61f11ca0e4cc2d4ac3a5f8b15d9b4661",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-17",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar17.png",
+      "file": "/assets/avatars/avatar-17.webp",
+      "sha256": "787bbdd1803d604f35458dffd937a61cdcbfb6ae32777d30920c6adfff7f0b66",
+      "sourceSha256": "6b2a94be5cc31e673a7937787dbfb7c94bbd4524efd832b09ad26b312ddbbbda",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-18",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar18.webp.png",
+      "file": "/assets/avatars/avatar-18.webp",
+      "sha256": "7e9a02ef4d812368421da9750e38dec3e45d23bd314b08121f994b9d6ef554b5",
+      "sourceSha256": "edc32793fe0facc66d87dc70efa5a7b940e3e1e0761e8d0d89953a4678e16944",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-19",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar19.webp.png",
+      "file": "/assets/avatars/avatar-19.webp",
+      "sha256": "6554b014d09643a50701ead472f26734f9519ea324c0943ab726c264a7932ded",
+      "sourceSha256": "eeb3bffe17aacd1861f7237a5968138abaeca553a1395ee9c5625d8382e3afd9",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-2",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar2.png",
+      "file": "/assets/avatars/avatar-2.webp",
+      "sha256": "1d15495b9fa84451f14a54cfbcd3389735d206730d8af69be324578dff936feb",
+      "sourceSha256": "e67e88b3b27f2d5da1efaba479bf4072f5913669f6eb73d143afb36705f45d87",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-20",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar20.webp.png",
+      "file": "/assets/avatars/avatar-20.webp",
+      "sha256": "df0624e9222c9b726bec3a6349b80007e44291e2e3f43c871934c33f077468b7",
+      "sourceSha256": "81ef8d56f44d475587598f971a35a6578e9f72f5eaac54d875a70dfe4c2e2ae3",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-21",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar21.webp.png",
+      "file": "/assets/avatars/avatar-21.webp",
+      "sha256": "375163b3580a0921aabd148da5a66f479656af74a8416b72cd8559de09679ab7",
+      "sourceSha256": "ba4ec2201bc780bd242f01ad9268c168288e914863caf6f84003ad32f524dc48",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-22",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar22.webp.png",
+      "file": "/assets/avatars/avatar-22.webp",
+      "sha256": "9f7569f599ed876809591cdc16d7d28eb769fe2c5e8d8a43deeacc129197b6fb",
+      "sourceSha256": "6cc63c5e52c9d8267f97ff2d56641b25569a387a6c627ab19015a5c7ec9d76c3",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-23",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar23.webp.png",
+      "file": "/assets/avatars/avatar-23.webp",
+      "sha256": "23ec87cb243b8a1355187c6a4b20966c49ce85e990f1a96757903fba536007d6",
+      "sourceSha256": "6b128eafde0ddfdfd5cbbf80ff105399c693d8fe0274ad983ad2fa9a5dc61baa",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-24",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar24.webp.png",
+      "file": "/assets/avatars/avatar-24.webp",
+      "sha256": "41910ea3ec0d81d5cba0f22899b5927a6d862f5f6e0e469f3bb2c4c9898cf61f",
+      "sourceSha256": "78abb34ee504737d33290446e22ed0370f7d157cdc81fe7ac66caf85ee9e2d05",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-25",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar25.webp.png",
+      "file": "/assets/avatars/avatar-25.webp",
+      "sha256": "bc3ca654559e2cbe10057ea5e8aead23d73f0c264b6f80193e74886fb3647213",
+      "sourceSha256": "3ec768fc642635b021242f1dab0053c83021dc33614409b566825490c30a983e",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-26",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar26.webp.png",
+      "file": "/assets/avatars/avatar-26.webp",
+      "sha256": "6fca6c047780a9c2332a5cd753ff6883796457a877683caeffd1a595f468aa4e",
+      "sourceSha256": "0bc66328b0c77a99755c468d68f3301c2c6ec2b9be1c9ae343c915e981b74ad5",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-27",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar27.webp.png",
+      "file": "/assets/avatars/avatar-27.webp",
+      "sha256": "45511647992f0f214a4c6c181e41574f4864f3e1955823475e391a2ce62d6825",
+      "sourceSha256": "f7f11a4e709a4cf72e906d9e6e47ab484cad582a1fd9850fc7cace50fb9d67b1",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-28",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar28.webp.png",
+      "file": "/assets/avatars/avatar-28.webp",
+      "sha256": "c5f5c5d0f32ca300883485f047aca65f39fad2cd3e7d6463dd377554b882e885",
+      "sourceSha256": "0b130fff31abdd9167f68d555879f9ab106f551faeebc64ad1a29dc73e48c75a",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-29",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar29.webp.png",
+      "file": "/assets/avatars/avatar-29.webp",
+      "sha256": "e1d050c4a5ad32a15112907fec625ad4654755f89492f1347cddb224a4ccc2d6",
+      "sourceSha256": "291bb2e005f0d53f24d9a9f8a21c4ab633554b1dfcf56944e9097662ff512f44",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-3",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar3.webp.png",
+      "file": "/assets/avatars/avatar-3.webp",
+      "sha256": "9dbcbd9469a5bd3d284eaa55afb99080ba0bec5a50e787536f9df0cd8f7fbb55",
+      "sourceSha256": "1e9564de72919acebb136347e2a3b4f69dd62dcf2dd97c1b6d6dda254b5c8119",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-30",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar30.webp.png",
+      "file": "/assets/avatars/avatar-30.webp",
+      "sha256": "6b70aea35c8f9b116dad8b67f46e2c002fd2e738a68dca97aff840c6781a732f",
+      "sourceSha256": "f08b31a134e341b83310b932934341fb85359cfea32c6cfe82253bdd48981414",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-31",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar31.webp",
+      "file": "/assets/avatars/avatar-31.webp",
+      "sha256": "3427de240b0b7d794c86c12767fde598b6e9abe1c0e2856e29ccb278cb4dabb5",
+      "sourceSha256": "c548068bde9dabdfb6fe460a5afe31539732133ea5027440b2e5f85952528df9",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-32",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar32.webp",
+      "file": "/assets/avatars/avatar-32.webp",
+      "sha256": "0b54ccc53ae2b048f22339644522650a28f110ce6a80a19481765dced4f086a8",
+      "sourceSha256": "0fb77f799fa30e3fd24d0e9972ab8e0289ee9c49ee390207f62071adce8a4218",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-33",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar33.webp",
+      "file": "/assets/avatars/avatar-33.webp",
+      "sha256": "883fd0e8fdc765fbbd6777e8ce559809a6224a753cc158e9cdb8293eab01f197",
+      "sourceSha256": "470cf1d954ccd66813684974cf625ebf3639d897c150e92891ba3a14b871370d",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-34",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar34.webp",
+      "file": "/assets/avatars/avatar-34.webp",
+      "sha256": "37ddc184a81eade6c767591963467accc5d8cbc633ea3a70c852e03f946674bf",
+      "sourceSha256": "e02d0fc650e0d081c400549fa0519e27bec0292b2c85784efbf0c4c98b6fd770",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-35",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar35.webp",
+      "file": "/assets/avatars/avatar-35.webp",
+      "sha256": "e536f12db8f52ea2ea7da72a9f872a9ca63c336dddbd6123341b4fa26aac3f8c",
+      "sourceSha256": "233987f310c12d45da0271784245db811a75b489c5648a48c4692343dec3d440",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-36",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar36.webp",
+      "file": "/assets/avatars/avatar-36.webp",
+      "sha256": "d8ec0e31b0894446a3d68edf558dad1efa4f4da590310144455ee0ebbd871eff",
+      "sourceSha256": "47bde6d0ddc73cbc8f41cf67aa66ca3be9f9fd944bdae80962e05662c5abc6ca",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-37",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar37.webp",
+      "file": "/assets/avatars/avatar-37.webp",
+      "sha256": "e3844d11f8dba7df8e25abeab1d02b4a1a6ae1e0812365f3d8baaa31fb817a3f",
+      "sourceSha256": "c54a06104fd863cf0b527e4020efaca7b1bf6ba154d7b9040d2839a29808f406",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-4",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar4.webp.png",
+      "file": "/assets/avatars/avatar-4.webp",
+      "sha256": "b7a3f5f7efb84f516edda0379c71e1c273cba4cb991a141fc6ede501af304e26",
+      "sourceSha256": "69f04f8bb74a97c4b896e2f944ffd127cea55eae95fd938da9fe985e18f84b0e",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-5",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar5.webp.png",
+      "file": "/assets/avatars/avatar-5.webp",
+      "sha256": "c9e666f86309060c38838a8ac480e1b49c6b2082d5c81b8052e73bab3ba11d77",
+      "sourceSha256": "c3826fcbcdd0e00a45441f3c0d7078fd3e67e82b1f029092ce8667245ad00f8e",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-6",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar6.webp.png",
+      "file": "/assets/avatars/avatar-6.webp",
+      "sha256": "d3f34a5adfa00cd35128a7a79a4a5923184f65afc44c371fce7e60d19a2f2cf3",
+      "sourceSha256": "0a0ce8fbc3554005095b13f6135bdeba78b8feae5e0286c38c663ad7b0ddfbd0",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-7",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar7.webp.png",
+      "file": "/assets/avatars/avatar-7.webp",
+      "sha256": "fdcfe9374e0c55c3d16bd96bb33568badbca59db90844617fba08e70fc7da05e",
+      "sourceSha256": "7b4d75566301372735764b3755aaabacce9c8011fb5887d884ae41fa5de3cb86",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-8",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar8.webp.png",
+      "file": "/assets/avatars/avatar-8.webp",
+      "sha256": "855fea13a85e84a5830f380f43c60f7bbbf441cf2af90795ca2b8ee038f37369",
+      "sourceSha256": "98daa3b47b67e0b8cf1af52bb7d3e5f0918dcd4f3be07a31e1d7c390de3a9053",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    },
+    {
+      "id": "avatar-9",
+      "source": "/Users/eduardovolken/Library/Mobile Documents/com~apple~CloudDocs/Desktop/fairhome-avatars/fair-home-avatar9.webp.png",
+      "file": "/assets/avatars/avatar-9.webp",
+      "sha256": "7d91572e108a6561b48d7451782537118b2fa8393265499c309ba75e200f925f",
+      "sourceSha256": "b1f670a0e7d1211d5bd755206c4bdb2fe3603bc527025c89ab98e083629acbf3",
+      "transformation": "Redimensionado até 256×256, WebP qualidade 85; original preservado na origem"
+    }
+  ],
+  "unavailableAvatars": []
+}
