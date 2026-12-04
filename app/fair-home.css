@@ -66,7 +66,7 @@
     filter: saturate(2);
     transform: translateY(-5px) translateX(5px);
     background-position: 100% 50%;
-    box-shadow: 0 24px 58px #8c68e52e, 0 8px 22px #9178c51a, inset 0 1px 0 #fff;
+    box-shadow: 0 0 30px 4px inset rebeccapurple, 0 0 20px rebeccapurple;
   }
   .fair-home-width.fair-home-cta:hover::before { opacity: 1; }
   .fair-home-cta:hover > .fair-primary {
