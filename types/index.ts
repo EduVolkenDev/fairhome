@@ -12,6 +12,7 @@ export interface Member {
   houseId: string
   displayName: string
   email?: string
+  avatarId?: string
   avatarColor: string
   role: 'admin' | 'member'
   createdAt: string

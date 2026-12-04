@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Button from '@/components/ui/Button'
+import AvatarPicker from '@/components/ui/AvatarPicker'
 import Avatar from '@/components/ui/Avatar'
 import { readOnboardingDraft, saveOnboardingDraft } from '@/lib/app-state'
 
@@ -13,6 +14,7 @@ interface MemberForm {
   id: string
   name: string
   email: string
+  avatarId?: string
   color: string
 }
 
@@ -38,6 +40,8 @@ export default function MembersOnboarding() {
   const [showAdd, setShowAdd] = useState(false)
   const [newName, setNewName] = useState('')
   const [newEmail, setNewEmail] = useState('')
+  const [avatarId, setAvatarId] = useState<string>()
+  const [ownerAvatarId, setOwnerAvatarId] = useState<string>()
 
   const addMember = () => {
     if (newName.trim()) {
@@ -46,10 +50,12 @@ export default function MembersOnboarding() {
         {
           id: Date.now().toString(),
           name: newName.trim(),
+          avatarId,
           email: newEmail.trim(),
           color: avatarColors[prev.length % avatarColors.length],
         },
       ])
+      setAvatarId(undefined)
       setNewName('')
       setNewEmail('')
       setShowAdd(false)
@@ -79,7 +85,7 @@ export default function MembersOnboarding() {
         <div
           className="bg-[#E8F4ED] rounded-2xl p-4 mb-3 flex items-center gap-3"
         >
-          <Avatar name="Você" color="#6FAF8E" size="md" />
+          <Avatar avatarId={ownerAvatarId} name="Você" color="#6FAF8E" size="md" />
           <div>
             <p className="font-semibold text-[#18201C] text-sm">Você</p>
             <p className="text-xs text-[#68736D]">Criador da casa</p>
@@ -89,13 +95,15 @@ export default function MembersOnboarding() {
           </span>
         </div>
 
+        <AvatarPicker label="Seu avatar" value={ownerAvatarId} onChange={setOwnerAvatarId} />
+
         {/* Moradores adicionados */}
         {members.filter((m) => m.name).map((member) => (
           <div
             key={member.id}
             className="bg-white rounded-2xl p-4 mb-3 flex items-center gap-3 border border-[#E3E7E1]"
           >
-            <Avatar name={member.name} color={member.color} size="md" />
+            <Avatar avatarId={member.avatarId} name={member.name} color={member.color} size="md" />
             <div className="flex-1">
               <p className="font-semibold text-[#18201C] text-sm">{member.name}</p>
               {member.email && (
@@ -136,6 +144,7 @@ export default function MembersOnboarding() {
               placeholder="E-mail (opcional)"
               className="w-full px-3 py-3 rounded-xl border border-[#E3E7E1] text-[#18201C] text-sm focus:outline-none focus:border-[#6FAF8E] transition-colors placeholder:text-[#A8B5AE]"
             />
+            <AvatarPicker value={avatarId} onChange={setAvatarId} />
             <div className="flex gap-2">
               <Button variant="secondary" size="sm" onClick={() => setShowAdd(false)} fullWidth>
                 Cancelar
@@ -178,11 +187,13 @@ export default function MembersOnboarding() {
             if (draft) {
               saveOnboardingDraft({
                 ...draft,
+                ownerAvatarId,
                 members: members
                   .filter((member) => member.name.trim())
                   .map((member) => ({
                     displayName: member.name.trim(),
                     email: member.email.trim(),
+                    avatarId: member.avatarId,
                     avatarColor: member.color,
                   })),
               })

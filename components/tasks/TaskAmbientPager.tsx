@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Avatar from '@/components/ui/Avatar'
 import type { Member, Task, TaskAssignment } from '@/types'
 
 interface TaskAmbientPagerProps {
@@ -38,7 +39,7 @@ function getTheme(task: Task): Theme {
   if (/aspirar|varrer|po dos moveis|pano no chao/.test(name)) return themes.vacuum
   if (/banheiro|vaso|box|banheira|sabonete|toalha/.test(name)) return themes.bathroom
   if (/cozinha|fogao|bancada|pia|geladeira|produto de limpeza/.test(name)) return themes.kitchen
-  if (/cama|lencol|quarto|armario/.test(name)) return themes.bedding
+  if (/cama|lenco(?:l|is)|quarto|armario/.test(name)) return themes.bedding
   return themes.generic
 }
 
@@ -103,7 +104,7 @@ function TaskScene({
         <div className="fair-task-glass">
           <div className="fair-task-row">
             <div className="fair-task-person">
-              <span className="fair-task-avatar" style={{ background: theme.accent + '24', color: theme.accent }}>{person?.displayName?.charAt(0).toUpperCase() ?? '♡'}</span>
+              <Avatar name={person?.displayName ?? "A definir"} color={person?.avatarColor ?? theme.accent} avatarId={person?.avatarId} size="lg" />
               <div><small>Responsável</small><strong>{person?.displayName || 'A definir'}</strong></div>
             </div>
             <div className="fair-task-date"><small>{assignment ? 'Programada' : 'Frequência'}</small><strong>{dueLabel}</strong></div>

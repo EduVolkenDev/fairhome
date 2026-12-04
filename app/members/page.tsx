@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import BottomNav from '@/components/layout/BottomNav'
 import Header from '@/components/layout/Header'
+import AvatarPicker from '@/components/ui/AvatarPicker'
 import Avatar from '@/components/ui/Avatar'
 import Button from '@/components/ui/Button'
 import { getWeeklyBalance } from '@/lib/app-state'
@@ -19,6 +20,8 @@ export default function MembersPage() {
   const [showAdd, setShowAdd] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [avatarId, setAvatarId] = useState<string>()
+  const [editingAvatar, setEditingAvatar] = useState<string | null>(null)
   const balances = getWeeklyBalance(state)
   const maxWeek = Math.max(0, ...balances.map((b) => b.weekPoints))
   const minWeek = Math.min(...balances.map((b) => b.weekPoints))
@@ -33,6 +36,7 @@ export default function MembersPage() {
       id: `member-${Date.now()}`,
       houseId: state.house.id,
       displayName: trimmedName,
+      avatarId,
       email: email.trim() || undefined,
       avatarColor: ['#AFCBFF', '#FFC9A0', '#C9AFFF', '#A0D4FF'][state.members.length % 4],
       role: 'member' as const,
@@ -43,6 +47,7 @@ export default function MembersPage() {
       members: [...prev.members, member],
       weeklyBalance: [...prev.weeklyBalance, { memberId: member.id, weekPoints: 0, totalPoints: 0 }],
     }))
+    setAvatarId(undefined)
     setName('')
     setEmail('')
     setShowAdd(false)
@@ -86,7 +91,7 @@ export default function MembersPage() {
             <div key={member.id} style={{ background: 'white', borderRadius: 22, border: '1px solid #E3E7E1', padding: '20px', boxShadow: '0 2px 8px rgba(24,32,28,0.06)' }}>
               {/* Top row: avatar + name + score */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
-                <Avatar name={member.displayName} color={member.avatarColor} size="lg" />
+                <Avatar avatarId={member.avatarId} name={member.displayName} color={member.avatarColor} size="lg" />
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <p style={{ fontSize: 16, fontWeight: 700, color: '#18201C' }}>{member.displayName}</p>
@@ -103,6 +108,11 @@ export default function MembersPage() {
                 </div>
               </div>
 
+              <button type="button" onClick={() => setEditingAvatar(editingAvatar === member.id ? null : member.id)} style={{ marginBottom: 12, color: '#624bc0' }}>Alterar avatar de {member.displayName}</button>
+              {editingAvatar === member.id && <AvatarPicker value={member.avatarId} onChange={(id) => {
+                setState(prev => ({ ...prev, members: prev.members.map(item => item.id === member.id ? { ...item, avatarId: id } : item) }))
+                setEditingAvatar(null)
+              }} />}
               {/* Progress bar */}
               <div style={{ height: 7, background: '#F0F2EF', borderRadius: 999, overflow: 'hidden', marginBottom: 16 }}>
                 <div style={{ width: `${pct}%`, height: '100%', background: member.avatarColor, borderRadius: 999, transition: 'width 600ms ease' }} />
@@ -136,7 +146,7 @@ export default function MembersPage() {
 
       {showAdd && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 60, background: 'rgba(24,32,28,0.28)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-          <div style={{ width: '100%', maxWidth: 430, background: '#F7F8F5', borderRadius: '24px 24px 0 0', padding: '22px 20px max(24px, env(safe-area-inset-bottom))', boxShadow: '0 -8px 30px rgba(24,32,28,0.14)' }}>
+          <div style={{ width: '100%', maxWidth: 430, background: '#F7F8F5', borderRadius: '24px 24px 0 0', maxHeight: '90dvh', overflowY: 'auto', padding: '22px 20px max(24px, env(safe-area-inset-bottom))', boxShadow: '0 -8px 30px rgba(24,32,28,0.14)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
               <div><p style={{ fontSize: 11, fontWeight: 700, color: '#6FAF8E', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Novo morador</p><h2 style={{ fontSize: 21, fontWeight: 800, color: '#18201C', marginTop: 2 }}>Convide alguém da casa</h2></div>
               <button onClick={() => setShowAdd(false)} aria-label="Fechar" style={{ width: 34, height: 34, borderRadius: 12, border: '1px solid #E3E7E1', background: 'white', color: '#68736D', fontSize: 20 }}>×</button>
@@ -145,6 +155,7 @@ export default function MembersPage() {
               <input value={name} onChange={(event) => setName(event.target.value)} autoFocus placeholder="Nome do morador" className="input-base" />
               <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" placeholder="E-mail (opcional)" className="input-base" />
               <p style={{ fontSize: 12, color: '#68736D', lineHeight: 1.45 }}>O convite por link entra na próxima etapa do produto. Por enquanto, o morador já aparece nesta casa.</p>
+              <AvatarPicker value={avatarId} onChange={setAvatarId} />
               <Button fullWidth size="lg" onClick={addMember} disabled={!name.trim()}>Adicionar morador</Button>
             </div>
           </div>

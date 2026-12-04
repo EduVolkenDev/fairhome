@@ -1,0 +1,61 @@
+FAIRHOME / CASA JUSTA — RECUPERAÇÃO LOCAL
+Data: 4 de dezembro de 2026
+
+BASE E REVERSIBILIDADE
+Repositório: /Users/eduardovolken/Development/fairhome
+Branch: recovery/ambient-tasks-avatars
+Main preservada em 8b928fe. Nenhum push ou deploy realizado.
+O merge 82d2599 tem como pais a main e ae4bf0d; preserva os nove commits originais de Ambient Tasks e os três commits recentes da main. A configuração de exportação estática foi conciliada com a configuração de Turbopack.
+Para voltar à versão anterior localmente: git switch main.
+Não é preciso desfazer ou apagar a branch de recuperação.
+
+RECUPERADO DE FONTES EXISTENTES
+- Código e estilos de Ambient Tasks: os nove commits da branch origin/feature/fairhome-ambient-tasks, até ae4bf0d.
+- Sete imagens originais WebP copiadas sem alteração de conteúdo:
+  trash.webp    <- trash.webp
+  dishes.webp   <- wash-dishes.webp
+  laundry.webp  <- clothes-washing.webp
+  vacuum.webp   <- vacuum-clean-swipe.webp
+  bathroom.webp <- clean-bathroom.webp
+  kitchen.webp  <- clean-kitchen.webp
+  bedding.webp  <- bed-sheets.webp
+  Origem: /Users/eduardovolken/Downloads/fairhome-tasks
+- Os 37 avatares da pasta fairhome-avatars no Desktop do iCloud ficaram legíveis nesta execução. Os três antes indisponíveis também puderam ser recuperados. Foram geradas cópias WebP até 256×256, qualidade 85, para publicação. Os arquivos originais foram preservados na origem. Volume total: aproximadamente 556 KB, contra 115 MB das cópias iniciais.
+- docs/recovery-assets.json registra arquivo de origem, destino e SHA-256; para avatares, registra também o hash do original e a transformação.
+- Página inicial, arte de apresentação de 200 px e navegação da main preservadas.
+
+RECONSTRUÍDO OU CORRIGIDO AGORA
+- Seletor de avatares, catálogo, campo opcional avatarId e renderização com retorno às iniciais em caso de erro ou ID desconhecido.
+- Escolha do avatar do administrador e dos demais moradores no cadastro; escolha ao adicionar morador; edição dos avatares de moradores existentes.
+- Persistência local das escolhas e exibição em início, moradores, equilíbrio e cena de tarefas.
+- Compatibilidade com dados salvos antes da recuperação, sem avatarId e sem alterar a chave de armazenamento existente.
+- Correção da categoria cama para reconhecer tanto “lençol” quanto “lençóis”.
+- Gerenciamento acessível quando a casa está sem tarefas.
+- Ajuste da transição do componente antigo de overlay para passar na validação de efeitos do React.
+Estas alterações são novas implementações. Não representam recuperação do código original perdido do seletor de avatares.
+
+VERIFICAÇÃO
+- Exportação estática de produção concluída com TypeScript aprovado.
+- ESLint: zero erros; cinco avisos (quatro sobre uso de img e um já existente na configuração do Tailwind).
+- Teste no Chromium sobre a exportação estática, em tela móvel 390×844:
+  sete categorias e imagens corretas; concluir, persistir e reabrir tarefa; navegação entre cenas e retorno ao gerenciamento; 37 avatares decodificados; edição, inclusão e persistência; cadastro completo com avatares do administrador e do morador; leitura de dados antigos; casa sem tarefas.
+- Sem erros de JavaScript nesses testes.
+- Capturas das sete cenas e da conclusão do cadastro inspecionadas visualmente.
+- Teste adicional em 360×640 e 1440×900: botão de conclusão dentro da área útil e navegação por rolagem com animações normais.
+- git diff --check aprovado; ancestralidade da main e dos nove commits originais confirmada.
+
+COMO REPRODUZIR
+1. npm ci
+2. npm run lint
+3. FAIRHOME_STATIC_EXPORT=1 npm run build
+4. Servir a pasta out em hospedagem estática que resolva /tasks para /tasks.html e equivalentes.
+5. Com Playwright disponível, executar node tests/recovery.mjs.
+   Variáveis opcionais: FAIRHOME_TEST_URL (padrão http://127.0.0.1:4174),
+   FAIRHOME_TEST_OUTPUT (padrão work/recovery-checks), PLAYWRIGHT_MODULE e CHROME_PATH.
+   O teste usa armazenamento de navegador isolado e dados fictícios.
+
+LIMITES
+A persistência continua local ao navegador, conforme o aplicativo existente. Não foi reconstruída sincronização entre dispositivos, convite por link ou serviço remoto de avatares. A validação foi realizada em Chromium; não inclui testes reais em iPhone/Safari. Não houve comparação visual com uma cópia publicada da versão perdida, pois ela não estava disponível como referência nesta recuperação.
+
+ENTREGA
+Integração local pronta para revisão. A publicação existente não foi substituída.

@@ -71,7 +71,7 @@ export default function DashboardPage() {
           <div style={{ display: 'flex' }}>
             {members.map((m, i) => (
               <div key={m.id} style={{ marginLeft: i > 0 ? -8 : 0, zIndex: members.length - i, position: 'relative' }}>
-                <Avatar name={m.displayName} color={m.avatarColor} size="sm" />
+                <Avatar avatarId={m.avatarId} name={m.displayName} color={m.avatarColor} size="sm" />
               </div>
             ))}
           </div>
@@ -108,7 +108,7 @@ export default function DashboardPage() {
                   .reduce((sum, assignment) => sum + assignment.points, 0)
                 return (
                   <div key={member.id} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 6, background: '#F7F8F5', borderRadius: 12, padding: '8px 10px' }}>
-                    <Avatar name={member.displayName} color={member.avatarColor} size="sm" />
+                    <Avatar avatarId={member.avatarId} name={member.displayName} color={member.avatarColor} size="sm" />
                     <div>
                       <p style={{ fontSize: 14, fontWeight: 700, color: member.avatarColor, lineHeight: 1 }}>{b}</p>
                       <p style={{ fontSize: 9, color: '#A8B5AE', marginTop: 1 }}>pts</p>
@@ -235,7 +235,7 @@ export default function DashboardPage() {
                       </div>
 
                       {/* Avatar only (no name) */}
-                      <Avatar name={member.displayName} color={member.avatarColor} size="sm" />
+                      <Avatar avatarId={member.avatarId} name={member.displayName} color={member.avatarColor} size="sm" />
 
                       {/* Points */}
                       <span style={{

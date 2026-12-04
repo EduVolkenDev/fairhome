@@ -32,7 +32,7 @@ function themeFor(task: Task) {
   if (/aspirar|varrer|aspirador/.test(name)) return themes.vacuum
   if (/banheiro|vaso|box|banheira|sabonete/.test(name)) return themes.bathroom
   if (/cozinha|fogao|bancada|geladeira/.test(name)) return themes.kitchen
-  if (/cama|lencol|quarto/.test(name)) return themes.bedding
+  if (/cama|lenco(?:l|is)|quarto/.test(name)) return themes.bedding
   return themes.generic
 }
 
@@ -50,12 +50,12 @@ export default function TaskAmbientOverlay({ tasks, index, assignments, members,
   const [incoming, setIncoming] = useState(true)
   useEffect(() => {
     if (index === renderedIndex) return
-    setIncoming(false)
+    const frame = window.requestAnimationFrame(() => setIncoming(false))
     const timer = window.setTimeout(() => {
       setRenderedIndex(index)
       setIncoming(true)
     }, 260)
-    return () => window.clearTimeout(timer)
+    return () => { window.cancelAnimationFrame(frame); window.clearTimeout(timer) }
   }, [index, renderedIndex])
 
   useEffect(() => {

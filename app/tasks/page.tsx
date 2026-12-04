@@ -65,8 +65,8 @@ export default function TasksPage() {
   }))
 
   return (
-    <div className={`app-shell ${showManage ? "" : "fair-task-app"}`}>
-      {showManage ? <>
+    <div className={`app-shell ${showManage || !state.tasks.length ? "" : "fair-task-app"}`}>
+      {showManage || !state.tasks.length ? <>
       <div className="fair-manager-back"><button type="button" onClick={() => setShowManage(false)}>← Voltar à experiência</button></div>
       <Header
         title="Tarefas"

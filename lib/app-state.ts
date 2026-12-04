@@ -29,8 +29,9 @@ export interface AppState {
 
 export interface OnboardingDraft {
   houseName: string
+  ownerAvatarId?: string
   houseType: HouseType
-  members: Array<Pick<Member, 'displayName' | 'email' | 'avatarColor'>>
+  members: Array<Pick<Member, 'displayName' | 'email' | 'avatarColor' | 'avatarId'>>
 }
 
 function clone<T>(value: T): T {
@@ -148,6 +149,7 @@ export function createAppStateFromOnboarding(
       id: `member-${Date.now()}-owner`,
       houseId,
       displayName: 'Você',
+      avatarId: draft.ownerAvatarId,
       avatarColor: '#6FAF8E',
       role: 'admin',
       createdAt: new Date().toISOString(),
@@ -157,6 +159,7 @@ export function createAppStateFromOnboarding(
       houseId,
       displayName: member.displayName,
       email: member.email || undefined,
+      avatarId: member.avatarId,
       avatarColor: member.avatarColor,
       role: 'member' as const,
       createdAt: new Date().toISOString(),

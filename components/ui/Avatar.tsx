@@ -1,6 +1,11 @@
+'use client'
+
+import { useState } from 'react'
+import { avatarSource } from '@/lib/avatars'
 import { getInitials } from '@/lib/utils'
 
 interface AvatarProps {
+  avatarId?: string
   name: string
   color?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
@@ -10,7 +15,9 @@ interface AvatarProps {
 const sizePx: Record<string, number> = { sm: 28, md: 36, lg: 44, xl: 64 }
 const fontPx: Record<string, number> = { sm: 11, md: 13, lg: 15, xl: 20 }
 
-export default function Avatar({ name, color = '#6FAF8E', size = 'md' }: AvatarProps) {
+export default function Avatar({ name, color = '#6FAF8E', size = 'md', avatarId }: AvatarProps) {
+  const [failedSource, setFailedSource] = useState<string>()
+  const src = avatarSource(avatarId)
   const px = sizePx[size]
   const fp = fontPx[size]
   return (
@@ -30,7 +37,9 @@ export default function Avatar({ name, color = '#6FAF8E', size = 'md' }: AvatarP
         letterSpacing: '-0.02em',
       }}
     >
-      {getInitials(name)}
+      {src && src !== failedSource
+        ? <img src={src} alt={name} width={px} height={px} style={{ width: px, height: px, objectFit: 'cover', borderRadius: '50%' }} onError={() => setFailedSource(src)} />
+        : getInitials(name)}
     </div>
   )
 }

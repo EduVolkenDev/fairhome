@@ -72,7 +72,7 @@ export default function BalancePage() {
               return (
                 <div key={balance.memberId}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                    <Avatar name={member.displayName} color={member.avatarColor} size="sm" />
+                    <Avatar avatarId={member.avatarId} name={member.displayName} color={member.avatarColor} size="sm" />
                     <span style={{ fontSize: 14, fontWeight: 600, color: '#18201C', flex: 1 }}>{member.displayName}</span>
                     <span style={{ fontSize: 18, fontWeight: 800, color: member.avatarColor }}>{balance.weekPoints}<span style={{ fontSize: 11, fontWeight: 500, color: '#A8B5AE' }}> pts</span></span>
                   </div>
@@ -107,7 +107,7 @@ export default function BalancePage() {
                   <tr key={balance.memberId} style={{ borderBottom: '1px solid #F7F8F5' }}>
                     <td style={{ padding: '12px 20px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <Avatar name={member.displayName} color={member.avatarColor} size="sm" />
+                        <Avatar avatarId={member.avatarId} name={member.displayName} color={member.avatarColor} size="sm" />
                         <span style={{ fontWeight: 600, color: '#18201C', fontSize: 13 }}>{member.displayName}</span>
                       </div>
                     </td>
