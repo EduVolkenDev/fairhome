@@ -26,7 +26,7 @@ try {
     const art=scene.locator('img.fair-task-art')
     assert.equal(await art.getAttribute('src'),'/assets/tasks/'+task.catalogId+'.webp')
     await page.waitForFunction(src=>{const img=document.querySelector(`img.fair-task-art[src="${src}"]`);return img?.complete&&img.naturalWidth>0},'/assets/tasks/'+task.catalogId+'.webp')
-    if(i<23){await page.waitForTimeout(1000);await page.getByRole('button',{name:'Próxima tarefa abaixo',exact:true}).click()}
+    if(i<23){await page.waitForTimeout(1200);await page.getByRole('button',{name:'Próxima tarefa abaixo',exact:true}).click()}
   }
   // Upgrade old data, keep existing IDs/status/avatars/custom tasks, avoid duplicates.
   const old={...initial,tasks:[{...initial.tasks[0],catalogId:undefined}, {...initial.tasks[1],id:'custom-task',catalogId:undefined,name:'Preparar café da manhã'}],assignments:[{...initial.assignments.find(a=>a.taskId===initial.tasks[0].id),status:'done',completedAt:'2026-12-04T12:00:00Z'}],catalogVersion:undefined}
