@@ -7,7 +7,7 @@ interface HeaderProps {
 
 export default function Header({ title, subtitle, action, back }: HeaderProps) {
   return (
-    <header
+    <header className="premium-page-header"
       style={{
         position: 'sticky',
         top: 0,

@@ -222,3 +222,17 @@ export function addCatalogTasks(state: AppState): AppState {
     assignments: [...state.assignments, ...buildAssignments(tasks, state.members, state.house.id)],
   }
 }
+
+// Preserve completed work; distribute only pending effort to the lightest workload.
+export function rebalancePending(state: AppState): AppState {
+  if (!state.members.length) return state
+  const loads = new Map(state.members.map(member => [member.id, 0]))
+  state.assignments.filter(a => a.status === 'done').forEach(a => loads.set(a.memberId, (loads.get(a.memberId) ?? 0) + a.points))
+  const nextOwners = new Map<string, string>()
+  ;[...state.assignments].filter(a => a.status === 'pending').sort((a,b)=>b.points-a.points).forEach(assignment => {
+    const member = state.members.reduce((lightest, candidate) => (loads.get(candidate.id) ?? 0) < (loads.get(lightest.id) ?? 0) ? candidate : lightest)
+    nextOwners.set(assignment.id, member.id)
+    loads.set(member.id, (loads.get(member.id) ?? 0) + assignment.points)
+  })
+  return {...state,assignments:state.assignments.map(a=>nextOwners.has(a.id)?{...a,memberId:nextOwners.get(a.id)!}:a)}
+}

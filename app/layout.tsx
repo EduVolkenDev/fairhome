@@ -3,6 +3,8 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import './ambient-tasks.css'
 import './fair-home.css'
+import './premium.css'
+import AppFrame from '@/components/layout/AppFrame'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,8 +15,6 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: '#F3F0FF',
 }
 
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={inter.className}>
       <body>
-        {children}
+        <AppFrame>{children}</AppFrame>
       </body>
     </html>
   )

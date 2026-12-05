@@ -1,15 +1,16 @@
 'use client'
 
+import SetupShell from '@/components/layout/SetupShell'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import { saveOnboardingDraft } from '@/lib/app-state'
 
 const houseTypes = [
-  { id: 'friends', emoji: '👥', label: 'Com amigos', desc: 'República ou repúblicas' },
+  { id: 'friends', emoji: '👥', label: 'Com amigos', desc: 'Uma casa compartilhada' },
   { id: 'couple', emoji: '💑', label: 'Com parceiro(a)', desc: 'Moradia a dois' },
   { id: 'family', emoji: '👨‍👩‍👧', label: 'Com a família', desc: 'Casa familiar' },
-  { id: 'republic', emoji: '🏠', label: 'República', desc: 'Estudantes ou colega' },
+  { id: 'republic', emoji: '🏠', label: 'República', desc: 'Juntos na vida de estudante' },
   { id: 'other', emoji: '🏡', label: 'Outro', desc: 'Como preferir' },
 ]
 
@@ -35,7 +36,7 @@ export default function OnboardingPage() {
 
   if (step === 1) {
     return (
-      <div className="app-shell">
+      <SetupShell step={step}>
         <ProgressBar step={1} total={4} />
         <div className="px-5 pt-8 pb-6">
           <p className="text-xs font-semibold text-[#6FAF8E] uppercase tracking-widest mb-2">Passo 1 de 4</p>
@@ -45,9 +46,10 @@ export default function OnboardingPage() {
           <div className="space-y-3">
             {houseTypes.map((t) => (
               <button
+                aria-pressed={houseType === t.id}
                 key={t.id}
                 onClick={() => setHouseType(t.id)}
-                className="w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all text-left"
+                className="premium-house-option w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all text-left"
                 style={{
                   borderColor: houseType === t.id ? '#6FAF8E' : '#E3E7E1',
                   background: houseType === t.id ? '#E8F4ED' : 'white',
@@ -71,7 +73,7 @@ export default function OnboardingPage() {
             ))}
           </div>
         </div>
-        <div className="px-5 fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] pb-8 bg-[#F7F8F5]/95 backdrop-blur-sm pt-3">
+        <div className="premium-setup-actions">
           <Button
             fullWidth
             size="lg"
@@ -81,13 +83,13 @@ export default function OnboardingPage() {
             Continuar →
           </Button>
         </div>
-      </div>
+      </SetupShell>
     )
   }
 
   if (step === 2) {
     return (
-      <div className="app-shell">
+      <SetupShell step={step}>
         <ProgressBar step={2} total={4} />
         <div className="px-5 pt-8 pb-32">
           <button
@@ -128,7 +130,7 @@ export default function OnboardingPage() {
             </div>
           </div>
         </div>
-        <div className="px-5 fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] pb-8 bg-[#F7F8F5]/95 backdrop-blur-sm pt-3">
+        <div className="premium-setup-actions">
           <Button
             fullWidth
             size="lg"
@@ -145,7 +147,7 @@ export default function OnboardingPage() {
             Continuar →
           </Button>
         </div>
-      </div>
+      </SetupShell>
     )
   }
 

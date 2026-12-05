@@ -66,7 +66,7 @@ try {
     await page.setViewportSize({width,height:900})
     await page.goto(base+'/')
     assert.equal(await page.locator('.fair-home-task-card').count(),24)
-    assert.equal(Math.round((await page.locator('.fair-home-glass img[src*="avatars"]').boundingBox()).width),44)
+    assert.equal(Math.round((await page.locator('.fair-home-glass .fair-avatar').boundingBox()).width),width < 1024 ? 64 : 80)
     await page.locator('.fair-home-task-card img').evaluateAll(images=>images.forEach(image=>{image.loading='eager'}))
     await page.locator('.fair-home-footer').scrollIntoViewIfNeeded()
     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.fair-home-task-card img')).every(img=>img.complete&&img.naturalWidth>0))

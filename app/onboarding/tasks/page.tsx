@@ -1,5 +1,6 @@
 'use client'
 
+import SetupShell from '@/components/layout/SetupShell'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -73,7 +74,7 @@ export default function TasksOnboarding() {
   const areaTasks = suggestedTasks.filter((t) => t.area === selectedArea)
 
   return (
-    <div className="app-shell">
+    <SetupShell step={4}>
       <ProgressBar step={4} total={4} />
       <div className="px-5 pt-6 pb-36">
         <Link href="/onboarding/members" className="text-[#68736D] mb-5 flex items-center gap-1 text-sm">
@@ -90,7 +91,7 @@ export default function TasksOnboarding() {
 
         <button type="button" className="fair-select-all" onClick={() => setSelected(selected.size === suggestedTasks.length ? new Set() : new Set(suggestedTasks.map(task => task.name)))}>{selected.size === suggestedTasks.length ? 'Desmarcar todas' : `Selecionar todas as ${suggestedTasks.length} tarefas`}</button>
         {/* Area tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-hide">
+        <div className="premium-setup-area-tabs flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-hide">
           {areas.map((area) => {
             const count = suggestedTasks.filter((t) => t.area === area && selected.has(t.name)).length
             return (
@@ -123,11 +124,12 @@ export default function TasksOnboarding() {
         </div>
 
         {/* Tasks list */}
-        <div className="space-y-2">
+        <div className="space-y-2 premium-setup-task-grid">
           {areaTasks.map((task) => {
             const isSelected = selected.has(task.name)
             return (
               <button
+                aria-pressed={isSelected}
                 key={task.name}
                 onClick={() => toggle(task.name)}
                 className="w-full flex items-center gap-3 p-4 rounded-2xl border-2 transition-all text-left"
@@ -173,7 +175,7 @@ export default function TasksOnboarding() {
         </div>
       </div>
 
-      <div className="px-5 fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] pb-8 bg-[#F7F8F5]/95 backdrop-blur-sm pt-3">
+      <div className="premium-setup-actions">
         <Button
           fullWidth
           size="lg"
@@ -192,6 +194,6 @@ export default function TasksOnboarding() {
           Criar rotina justa ({selected.size} tarefas) →
         </Button>
       </div>
-    </div>
+    </SetupShell>
   )
 }

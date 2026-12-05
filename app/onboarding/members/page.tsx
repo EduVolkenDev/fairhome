@@ -1,5 +1,6 @@
 'use client'
 
+import SetupShell from '@/components/layout/SetupShell'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -67,7 +68,7 @@ export default function MembersOnboarding() {
   }
 
   return (
-    <div className="app-shell">
+    <SetupShell step={3}>
       <ProgressBar step={3} total={4} />
       <div className="px-5 pt-8 pb-36">
         <Link href="/onboarding" className="text-[#68736D] mb-6 flex items-center gap-1 text-sm">
@@ -83,9 +84,9 @@ export default function MembersOnboarding() {
 
         {/* Você mesmo */}
         <div
-          className="bg-[#E8F4ED] rounded-2xl p-4 mb-3 flex items-center gap-3"
+          className="premium-setup-person bg-[#E8F4ED] rounded-2xl p-4 mb-3 flex items-center gap-3"
         >
-          <Avatar avatarId={ownerAvatarId} name="Você" color="#6FAF8E" size="md" />
+          <Avatar avatarId={ownerAvatarId} name="Você" color="#6FAF8E" size="lg" />
           <div>
             <p className="font-semibold text-[#18201C] text-sm">Você</p>
             <p className="text-xs text-[#68736D]">Criador da casa</p>
@@ -101,9 +102,9 @@ export default function MembersOnboarding() {
         {members.filter((m) => m.name).map((member) => (
           <div
             key={member.id}
-            className="bg-white rounded-2xl p-4 mb-3 flex items-center gap-3 border border-[#E3E7E1]"
+            className="premium-setup-person bg-white rounded-2xl p-4 mb-3 flex items-center gap-3 border border-[#E3E7E1]"
           >
-            <Avatar avatarId={member.avatarId} name={member.name} color={member.color} size="md" />
+            <Avatar avatarId={member.avatarId} name={member.name} color={member.color} size="lg" />
             <div className="flex-1">
               <p className="font-semibold text-[#18201C] text-sm">{member.name}</p>
               {member.email && (
@@ -128,7 +129,7 @@ export default function MembersOnboarding() {
 
         {/* Form novo morador */}
         {showAdd ? (
-          <div className="bg-white rounded-2xl p-4 border-2 border-[#6FAF8E] mb-3 space-y-3">
+          <div className="premium-setup-person-form bg-white rounded-2xl p-4 border-2 border-[#6FAF8E] mb-3 space-y-3">
             <input
               type="text"
               value={newName}
@@ -157,7 +158,7 @@ export default function MembersOnboarding() {
         ) : (
           <button
             onClick={() => setShowAdd(true)}
-            className="w-full flex items-center gap-3 p-4 rounded-2xl border-2 border-dashed border-[#E3E7E1] text-[#68736D] hover:border-[#6FAF8E] hover:text-[#4D8A6D] transition-all"
+            className="premium-setup-add-person w-full flex items-center gap-3 p-4 rounded-2xl border-2 border-dashed border-[#E3E7E1] text-[#68736D] hover:border-[#6FAF8E] hover:text-[#4D8A6D] transition-all"
           >
             <div className="w-9 h-9 rounded-full border-2 border-dashed border-current flex items-center justify-center">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -174,11 +175,11 @@ export default function MembersOnboarding() {
         )}
 
         <p className="text-xs text-[#A8B5AE] text-center mt-4">
-          Você pode convidar mais pessoas depois, por link.
+          Você pode adicionar mais pessoas depois.
         </p>
       </div>
 
-      <div className="px-5 fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] pb-8 bg-[#F7F8F5]/95 backdrop-blur-sm pt-3">
+      <div className="premium-setup-actions">
         <Button
           fullWidth
           size="lg"
@@ -204,6 +205,6 @@ export default function MembersOnboarding() {
           Continuar →
         </Button>
       </div>
-    </div>
+    </SetupShell>
   )
 }

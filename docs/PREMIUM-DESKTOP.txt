@@ -1,0 +1,14 @@
+FAIRHOME — EXPERIÊNCIA DESKTOP PREMIUM
+5 de dezembro de 2026
+
+Layouts próprios para desktop em Início, Tarefas, Moradores, Equilíbrio e nas etapas do cadastro. Navegação lateral persistente, painel em colunas, biblioteca de tarefas com busca e filtro por área, cartões de moradores e cadastro dividido entre apresentação e formulário. Celular e tablet mantêm navegação e proporções próprias.
+
+Avatares ampliados: 40, 56, 80 e 128 pixels conforme o contexto. Seletores com prévias maiores, imagens completas e retorno às iniciais quando necessário. Os 37 arquivos existentes foram preservados.
+
+Funcionalidade: busca da casa por tarefa, área ou morador, aberta pelo botão ou Ctrl/Cmd+K, com navegação para a tarefa exata. Painel com filtro por responsável, tarefas de até 15 minutos, pendências e atalho para o próximo cuidado. Gerenciamento abre a cena da tarefa escolhida.
+
+Equilíbrio: substituído o gráfico anterior de histórico estimado por atividade efetivamente registrada nos últimos sete dias. O índice compara a distribuição de pontos da rotina cadastrada; não representa uma medição de disponibilidade ou satisfação. A redistribuição usa os pontos para atribuir somente tarefas pendentes e mantém o responsável original das concluídas.
+
+Dados: nenhuma migração nova, exclusão de tarefas ou alteração dos avatares gravados. Armazenamento continua local ao navegador. Busca e indicadores são calculados a partir desses dados. Nenhuma integração de IA, sincronização multiusuário, cobrança ou serviço de convite foi implementado nesta atualização.
+
+Validação: compilação estática e TypeScript; lint sem erros, com os cinco avisos já conhecidos; testes de regressão das 24 cenas e dos 37 avatares. Conferência das sete páginas em larguras de 360, 768, 1024, 1440 e 1920 pixels, além dos testes do catálogo em 360, 390 e 1440 pixels. Busca e link para tarefa, filtros, retratos de 128 pixels, modais, persistência, redistribuição sem alterar concluídos e cadastro completo com 24 tarefas verificados em Chromium. Conferência visual das telas desktop e mobile; sem teste em dispositivos reais com Safari.

@@ -70,7 +70,7 @@ export default function TasksPage() {
   }))
 
   return (
-    <div className={`app-shell ${showManage || !state.tasks.length ? "" : "fair-task-app"}`}>
+    <div className={`app-shell ${showManage || !state.tasks.length ? "premium-task-manager" : "fair-task-app"}`}>
       {showManage || !state.tasks.length ? <>
       <div className="fair-manager-back"><button type="button" onClick={() => setShowManage(false)}>← Voltar à experiência</button></div>
       <Header
@@ -112,12 +112,12 @@ export default function TasksPage() {
       </div>
 
       {/* Task list */}
-      <div className="has-bottom-nav" style={{ paddingTop: '16px', paddingInline: '20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="has-bottom-nav premium-managed-grid" style={{ paddingTop: '16px', paddingInline: '20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {filtered.map((task) => {
           const visual = getTaskVisual(task)
           const wc = weightConfig[task.weight] || { bg: '#F0F2EF', color: '#68736D', label: '' }
           return (
-            <div key={task.id} style={{ background: 'white', borderRadius: 20, border: '1px solid #E3E7E1', padding: '16px', boxShadow: '0 1px 4px rgba(24,32,28,0.05)' }}>
+            <div className="premium-managed-card" key={task.id} style={{ background: 'white', borderRadius: 20, border: '1px solid #E3E7E1', padding: '16px', boxShadow: '0 1px 4px rgba(24,32,28,0.05)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ width: 44, height: 44, borderRadius: 14, background: '#F7F8F5', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>
                   {visual.asset ? <Image src={`/assets/tasks/${visual.asset}`} width={44} height={44} alt="" /> : areaEmoji[task.area]}
@@ -133,7 +133,7 @@ export default function TasksPage() {
               </div>
               <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #F0F2EF', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: 11, color: '#A8B5AE' }}>🔄 Rodízio automático</span>
-                <button type="button" onClick={() => setShowManage(false)} style={{ border: 'none', background: '#F0EEFF', color: '#6653C8', padding: '8px 13px', borderRadius: 999, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>Ver experiência →</button>
+                <button type="button" onClick={() => { window.history.replaceState(null, '', `/tasks?task=${encodeURIComponent(task.id)}`); setShowManage(false) }} style={{ border: 'none', background: '#F0EEFF', color: '#6653C8', padding: '8px 13px', borderRadius: 999, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>Ver experiência →</button>
               </div>
             </div>
           )
@@ -146,7 +146,7 @@ export default function TasksPage() {
       </div>
 
       {showAdd && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 60, background: 'rgba(24,32,28,0.28)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+        <div className="premium-modal-overlay" role="dialog" aria-modal="true" aria-label="Adicionar tarefa" style={{ position: 'fixed', inset: 0, zIndex: 60, background: 'rgba(24,32,28,0.28)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
           <div style={{ width: '100%', maxWidth: 430, background: '#F7F8F5', borderRadius: '24px 24px 0 0', padding: '22px 20px max(24px, env(safe-area-inset-bottom))', boxShadow: '0 -8px 30px rgba(24,32,28,0.14)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
               <div>

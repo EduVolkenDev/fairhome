@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getTaskVisual, type TaskVisual } from '@/lib/task-visuals'
 import Avatar from '@/components/ui/Avatar'
@@ -47,7 +48,7 @@ function TaskScene({
   const date = assignment?.dueDate
   const dueLabel = date ? new Date(date + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : task.frequency
   return (
-    <section className={`fair-task-scene ${isLeaving ? 'fair-scene-leaving' : 'fair-scene-entering'}`} style={{ background: theme.background }} aria-label={`${position} de ${total}: ${task.name}`} aria-hidden={isLeaving}>
+    <section className={`fair-task-scene ${isLeaving ? 'fair-scene-leaving' : 'fair-scene-entering'}`} style={{ background: theme.background }} aria-label={`${position} de ${total}: ${task.name}`} aria-hidden={isLeaving} inert={isLeaving}>
       <div className="fair-task-topbar">
         <div className="fair-task-logo">Fair Home <span aria-hidden="true">♥</span><small>Nossa casa, mais leve</small></div>
         <button className="fair-task-manage" type="button" onClick={onManage} aria-label="Gerenciar tarefas">
@@ -107,6 +108,9 @@ function TaskScene({
 }
 
 export default function TaskAmbientPager({ tasks, assignments, members, onToggle, onManage }: TaskAmbientPagerProps) {
+  const [search, setSearch] = useState('')
+  const [area, setArea] = useState('Todas')
+  const selectedDeepLink = useRef<string | null>(null)
   const [index, setIndex] = useState(0)
   const [previousIndex, setPreviousIndex] = useState<number | null>(null)
   const indexRef = useRef(0)
@@ -129,6 +133,25 @@ export default function TaskAmbientPager({ tasks, assignments, members, onToggle
     timeout.current = setTimeout(() => setPreviousIndex(null), 870)
   }, [tasks.length])
 
+  const select = useCallback((next: number) => {
+    if (next < 0 || next >= tasks.length) return
+    if (timeout.current) clearTimeout(timeout.current)
+    lockedUntil.current = 0
+    wheelAccum.current = 0
+    setPreviousIndex(null)
+    indexRef.current = next
+    setIndex(next)
+  }, [tasks.length])
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('task')
+    if (!id || selectedDeepLink.current === id) return
+    const next = tasks.findIndex(task => task.id === id)
+    if (next < 0) return
+    const frame = requestAnimationFrame(() => { selectedDeepLink.current = id; select(next) })
+    return () => cancelAnimationFrame(frame)
+  }, [tasks, select])
+
   useEffect(() => {
     const element = root.current
     if (!element) return
@@ -144,6 +167,7 @@ export default function TaskAmbientPager({ tasks, assignments, members, onToggle
 
   useEffect(() => {
     const keyHandler = (event: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]') || (event.target instanceof HTMLElement && (event.target.matches('input,textarea,select') || event.target.isContentEditable))) return
       if (['ArrowDown', 'PageDown'].includes(event.key)) { event.preventDefault(); move(1) }
       if (['ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); move(-1) }
     }
@@ -156,7 +180,23 @@ export default function TaskAmbientPager({ tasks, assignments, members, onToggle
   const previous = previousIndex !== null ? tasks[previousIndex] : null
   if (!current) return null
 
+  const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const filtered = tasks.map((task, position) => ({ task, position })).filter(({ task }) => (area === 'Todas' || task.area === area) && normalize(task.name).includes(normalize(search)))
+
   return (
+    <div className="premium-task-workspace">
+      <aside className="premium-task-library" aria-label="Biblioteca de tarefas">
+        <div className="premium-library-heading"><p className="fair-kicker">SEU REPERTÓRIO DE CUIDADO</p><h2>Tarefas<span>{tasks.length}</span></h2><p>Encontre seu próximo cuidado.</p></div>
+        <input aria-label="Filtrar tarefas" placeholder="Buscar uma tarefa" value={search} onChange={event => setSearch(event.target.value)} />
+        <select aria-label="Filtrar por área" value={area} onChange={event => setArea(event.target.value)}>{['Todas','Cozinha','Banheiro','Sala','Quarto','Geral'].map(item=><option key={item}>{item}</option>)}</select>
+        <div className="premium-library-list">{filtered.map(({ task, position }) => {
+          const visual = getTaskVisual(task)
+          const related = assignments.filter(item => item.taskId === task.id)
+          const complete = related.length > 0 && related.every(item => item.status === 'done')
+          return <button type="button" key={task.id} aria-pressed={index === position} onClick={() => select(position)}>{visual.asset && <Image src={`/assets/tasks/${visual.asset}`} width={64} height={64} alt="" />}<span><strong>{task.name}</strong><small>{complete ? 'Concluída' : `${task.estimatedMinutes} min · ${task.area}`}</small></span>{complete && <span className="premium-library-done" aria-hidden="true">✓</span>}</button>
+        })}{!filtered.length && <p className="premium-no-results">Nenhuma tarefa nesta seleção.</p>}</div>
+        <button type="button" className="premium-library-manage" onClick={onManage}>Personalizar minha rotina</button>
+      </aside>
     <main
       className="fair-task-pager"
       ref={root}
@@ -172,5 +212,6 @@ export default function TaskAmbientPager({ tasks, assignments, members, onToggle
       {previous && <TaskScene key={`out-${previous.id}`} task={previous} assignments={assignments} members={members} onToggle={onToggle} onManage={onManage} position={previousIndex! + 1} total={tasks.length} isLeaving hasNext={previousIndex! < tasks.length - 1} onNext={() => move(1)} />}
       <TaskScene key={current.id} task={current} assignments={assignments} members={members} onToggle={onToggle} onManage={onManage} position={index + 1} total={tasks.length} isLeaving={false} hasNext={index < tasks.length - 1} onNext={() => move(1)} />
     </main>
+    </div>
   )
 }
