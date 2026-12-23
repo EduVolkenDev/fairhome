@@ -1,3 +1,5 @@
+import { decodeCustomAvatar } from './custom-avatar'
+
 export const avatars = [
   {
     "id": "avatar-1",
@@ -150,5 +152,5 @@ export const avatars = [
 ] as const
 
 export function avatarSource(id?: string) {
-  return avatars.find(avatar => avatar.id === id)?.src
+  return avatars.find(avatar => avatar.id === id)?.src ?? decodeCustomAvatar(id)?.preview
 }
