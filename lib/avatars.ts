@@ -1,6 +1,14 @@
 import { decodeCustomAvatar } from './custom-avatar'
 
 export const avatars = [
+  {"id": "everyday-01", "src": "/assets/avatars/everyday-01.webp", "label": "Camiseta grafite e jeans"},
+  {"id": "everyday-02", "src": "/assets/avatars/everyday-02.webp", "label": "Moletom escuro e barba curta"},
+  {"id": "everyday-03", "src": "/assets/avatars/everyday-03.webp", "label": "Camiseta clara e óculos retangulares"},
+  {"id": "everyday-04", "src": "/assets/avatars/everyday-04.webp", "label": "Cabelo cacheado e camiseta verde"},
+  {"id": "everyday-05", "src": "/assets/avatars/everyday-05.webp", "label": "Cabelo comprido e suéter bege"},
+  {"id": "everyday-06", "src": "/assets/avatars/everyday-06.webp", "label": "Coque e camiseta marfim"},
+  {"id": "everyday-07", "src": "/assets/avatars/everyday-07.webp", "label": "Jaqueta azul e óculos redondos"},
+  {"id": "everyday-08", "src": "/assets/avatars/everyday-08.webp", "label": "Cabelo loiro e camiseta azul"},
   {
     "id": "avatar-1",
     "src": "/assets/avatars/avatar-1.webp"

@@ -35,7 +35,7 @@ export default function AvatarPicker({ value, onChange, label = 'Escolha um avat
         <div className="premium-avatar-grid">
           {collection==='all' && <button type="button" aria-label="Usar iniciais" aria-pressed={!value} onClick={()=>onChange(undefined)} style={{minHeight:125,aspectRatio:'1',borderRadius:12,border:!value?'2px solid #7059eb':'1px solid #d1d9d4',background:'white',fontSize:12}}>Iniciais</button>}
           {choices.map(avatar=>(
-            <button key={avatar.id} type="button" aria-label={avatar.id.startsWith('everyday-')?`Escolher avatar cotidiano ${avatar.id.replace('everyday-', '')}`:`Escolher avatar ${avatar.id.replace('avatar-', '')}`} aria-pressed={value===avatar.id} onClick={()=>onChange(avatar.id)} style={{padding:4,minHeight:125,aspectRatio:'1',borderRadius:12,border:value===avatar.id?'2px solid #7059eb':'1px solid #d1d9d4',background:'white'}}>
+            <button key={avatar.id} type="button" aria-label={'label' in avatar ? `Escolher avatar cotidiano ${avatar.id.replace('everyday-', '')}: ${avatar.label}` : `Escolher avatar ${avatar.id.replace('avatar-', '')}`} title={'label' in avatar ? avatar.label : undefined} aria-pressed={value===avatar.id} onClick={()=>onChange(avatar.id)} style={{padding:4,minHeight:125,aspectRatio:'1',borderRadius:12,border:value===avatar.id?'2px solid #7059eb':'1px solid #d1d9d4',background:'white'}}>
               <img src={avatar.src} alt="" width={125} height={125} loading="lazy" style={{display:'block',width:'100%',height:'auto',aspectRatio:'1',objectFit:'contain'}}/>
             </button>
           ))}
